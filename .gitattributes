@@ -1,0 +1,2 @@
+# Benchmark manifests fingerprint the exact bytes of policy and engine sources.
+*.py -text

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1110">
+  <meta name="description" content="Coup Arena — a bluffing game for autonomous Python bots. Build, test, compete, spectate.">
+  <title>Coup Arena — A game of influence</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="Coup Arena home">
+        <span class="brand-seal" aria-hidden="true"><span>c</span></span>
+        <span class="brand-wordmark">COUP<span class="brand-split">/</span>ARENA<small>THE BOT TOURNAMENT</small></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#home" data-nav="home" class="active">Overview</a>
+        <a href="#rules" data-nav="rules">The rules</a>
+        <a href="#build" data-nav="build">Build a bot</a>
+        <a href="#tournament" data-nav="tournament">Standings</a>
+        <a href="#arena" data-nav="arena">Watch</a>
+      </nav>
+      <a class="nav-action" href="downloads/bot_template.py" download>GET THE TEMPLATE</a>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">☰</button>
+    </div>
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#home">Overview</a><a href="#rules">The rules</a><a href="#build">Build a bot</a><a href="#tournament">Standings</a><a href="#arena">Watch</a>
+    </nav>
+  </header>
+
+  <main class="main-wrap" id="main-content" tabindex="-1">
+    <!-- HOME -->
+    <section class="page" id="home" data-page="home">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> COUP ARENA <span class="small-divider">/</span> RESEARCH SIMULATOR</p>
+          <h1>The art of <em>deception.</em><br>The science of <em>winning.</em></h1>
+          <p class="hero-description">A local simulator for testing Python policies under hidden information. Run seeded games, compare baseline win rates and inspect public replays.</p>
+          <p class="eyebrow" style="margin-top:18px;color:#dbbe80">SIX ENTRANTS · SUBMISSIONS CLOSE THU 26 NOV · 23:59 GMT</p>
+          <div class="actions">
+            <a class="button button-gold" href="#build">Start building <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="#arena">Watch a match <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-info"><span><strong>01</strong> SINGLE PYTHON FUNCTION</span><span><strong>02</strong> TEST LOCALLY</span><span><strong>03</strong> WIN THE COURT</span></div>
+        </div>
+        <div class="hero-art" aria-label="Stylised Coup game table with four players">
+          <div class="art-head"><span>EXHIBITION TABLE <span class="amber-tiny">•</span> 4 PLAYERS</span><span class="art-live">TABLE ILLUSTRATION</span></div>
+          <div class="art-table">
+            <div class="art-ring"></div>
+            <div class="art-player north"><div class="art-pip">01</div><span>THE STRATEGIST</span><span class="art-coins"><i></i><i></i><i></i> 5</span></div>
+            <div class="art-player east"><div class="art-pip">02</div><span>THE BLUFFER</span><span class="art-coins"><i></i><i></i> 3</span></div>
+            <div class="art-player south"><div class="art-pip">03</div><span>THE DUKE</span><span class="art-coins"><i></i><i></i><i></i> 7</span></div>
+            <div class="art-player west"><div class="art-pip">04</div><span>THE SHADOW</span><span class="art-coins"><i></i><i></i> 4</span></div>
+            <div class="art-centre"><span class="art-topline">YOUR MOVE</span><div class="art-symbol">✧</div><strong>Trust no one.</strong><span>CLAIM · CHALLENGE · SURVIVE</span></div>
+          </div>
+          <div class="art-foot"><span>THE COURT IS WAITING</span><a href="#arena">ENTER THE ARENA <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+      <div class="stat-strip"><div><small>BASELINE FORMAT</small><strong>4</strong><span>bots per match</span></div><div><small>THE ENGINE</small><strong>15</strong><span>influence cards</span></div><div><small>THE BENCHMARK</small><strong>240</strong><span>simulated games</span></div><div><small>BOT API</small><strong>1</strong><span>Python function</span></div></div>
+      <div class="section-heading"><div><h2>One arena. <em>Endless strategies.</em></h2></div><p>Borrowing the best ideas from competitive bot hackathons, built specifically for Coup.</p></div>
+      <div class="three-steps"><a class="step" href="#rules"><small>01 / UNDERSTAND</small><span class="step-symbol">◈</span><h3>Know the game.</h3><p>Learn every action, block, challenge and edge case before you write a line of code.</p><span class="step-link">EXPLORE RULES ↗</span></a><a class="step" href="#build"><small>02 / OUTTHINK</small><span class="step-symbol">⌘</span><h3>Write your bot.</h3><p>Start with the downloadable Python template. Test against several different styles of opponent.</p><span class="step-link">GET STARTED ↗</span></a><a class="step" href="#tournament"><small>03 / PROVE IT</small><span class="step-symbol">♜</span><h3>Take the crown.</h3><p>Run large tournaments, compare pure win rates and replay the biggest bluffs.</p><span class="step-link">VIEW STANDINGS ↗</span></a></div>
+      <div class="bottom-banner"><span class="mini-seal">CA</span><div><strong>Your strategy stays yours.</strong><p>Everyone starts with the same template. AI assistance is welcome. The strongest decisions win.</p></div><a class="button button-outline" href="#build">JOIN THE COURT ↗</a></div>
+    </section>
+
+    <!-- RULES -->
+    <section class="page" id="rules" data-page="rules" hidden>
+      <div class="page-intro"><h1>Know the <em>rules.</em><br>Break their trust.</h1><p>Published base-game Coup rules. Five characters, three copies of each. Two influence and two coins each for 3–6 players; in two-player games the first player starts with 1 coin.</p></div>
+      <div class="notice important"><span class="notice-icon">!</span><div><strong>The 10-coin rule</strong><p>If you start your turn with <b>10 or more coins</b>, you MUST coup. Your bot receives only legal coup options. This is a tournament rule, not a suggestion.</p></div></div>
+      <div class="learn-layout">
+        <article class="learn-card learn-feature"><h2>What is <em>Coup?</em></h2><p>You're trying to be the last player with any influence left. Your <b>two face-down character cards</b> are your two lives. Nobody else knows what you hold. Make claims about your characters to earn coins or attack opponents — and try to spot their lies.</p><p>When you lose influence, you choose one of your surviving cards to reveal face-up. It's permanently out of play. Lose both and you're eliminated. <b>Last survivor wins.</b></p></article>
+        <article class="learn-card"><h3>Deal the cards.</h3><p>Shuffle all 15 character cards (three of each role). Deal <b>two secret cards to each player</b>. Put the remainder face-down as the Court deck. Everyone starts with <b>2 coins</b>, except the starting player in a two-player game, who gets 1. Seat zero acts first, then turns proceed clockwise.</p></article>
+        <article class="learn-card"><h3>Choose one action.</h3><p>Take exactly one action from the table below. Some actions are safe for anyone; others require you to <b>claim a character</b>. You can claim any character even if you don't hold it — that's bluffing. Coins are public, cards in hand are private.</p></article>
+        <article class="learn-card"><h3>Challenge or block.</h3><p>Other players can question a claimed character by <b>challenging</b>. Some actions can also be <b>blocked</b> by a player claiming a defensive character. A block can itself be challenged. If nobody stops the action, its effect happens.</p></article>
+      </div>
+      <div class="section-heading tight"><div><h2>Five cards. <em>Infinite bluffs.</em></h2></div><p>You may claim a character even when you don't hold it. But any other player can challenge.</p></div>
+      <nav class="section-nav" aria-label="Rules chapters"><a href="#characters">Characters</a><a href="#actions">Actions</a><a href="#responses">Challenges &amp; blocks</a><a href="#questions">Questions</a></nav>
+      <div class="role-grid" id="characters">
+        <article class="role-card" style="--role-accent:#B898E8"><div class="role-top"><span>01 / COURT</span><span>♛</span></div><div class="role-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 28 4 12l9 7 7-12 7 12 9-7-3 16ZM8 33h24M12 24h16"/></svg></div><h3>Duke</h3><p><b>Tax:</b> take 3 coins.</p><p><b>Blocks:</b> Foreign Aid.</p><small>WEALTH · CONTROL</small></article>
+        <article class="role-card" style="--role-accent:#F0F0E6"><div class="role-top"><span>02 / COURT</span><span>✧</span></div><div class="role-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 4 5 18-5 5-5-5ZM11 25h18M20 27v9M16 35h8"/></svg></div><h3>Assassin</h3><p><b>Assassinate:</b> pay 3 coins; target loses influence.</p><p><b>Blocks:</b> none.</p><small>PRECISION · PRESSURE</small></article>
+        <article class="role-card" style="--role-accent:#72AEEB"><div class="role-top"><span>03 / COURT</span><span>⚑</span></div><div class="role-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 4 5 11 11 5-11 5-5 11-5-11L4 20l11-5ZM20 12v16M12 20h16"/></svg></div><h3>Captain</h3><p><b>Steal:</b> take up to 2 coins from a player.</p><p><b>Blocks:</b> Steal.</p><small>DECEPTION · LEVERAGE</small></article>
+        <article class="role-card" style="--role-accent:#E7C35A"><div class="role-top"><span>04 / COURT</span><span>◇</span></div><div class="role-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7 10 13-10 13L4 20ZM26 7l10 13-10 13-10-13ZM14 7h12M14 33h12"/></svg></div><h3>Ambassador</h3><p><b>Exchange:</b> draw 2 cards; choose which to keep.</p><p><b>Blocks:</b> Steal.</p><small>INFORMATION · FLEXIBILITY</small></article>
+        <article class="role-card" style="--role-accent:#E67C83"><div class="role-top"><span>05 / COURT</span><span>✦</span></div><div class="role-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4 34 10v10c0 8-8 13-14 17C14 33 6 28 6 20V10ZM20 12v16M13 20h14"/></svg></div><h3>Contessa</h3><p><b>Action:</b> none.</p><p><b>Blocks:</b> Assassination against you.</p><small>DEFENCE · SURVIVAL</small></article>
+      </div>
+      <div class="section-heading tight"><div><h2>Seven ways to <em>play.</em></h2></div></div>
+      <div class="rules-table-wrap" id="actions" tabindex="0" role="region" aria-label="All seven actions"><table class="rules-table"><thead><tr><th>ACTION</th><th>EFFECT</th><th>CLAIM</th><th>CAN BE BLOCKED?</th></tr></thead><tbody><tr><td>Income</td><td>Gain 1 coin</td><td>None</td><td>No</td></tr><tr><td>Foreign Aid</td><td>Gain 2 coins</td><td>None</td><td>Duke (any opponent)</td></tr><tr><td>Coup</td><td>Pay 7; target loses 1 influence</td><td>None</td><td>No — unstoppable</td></tr><tr><td>Tax</td><td>Gain 3 coins</td><td>Duke</td><td>No</td></tr><tr><td>Assassinate</td><td>Pay 3; target loses 1 influence</td><td>Assassin</td><td>Contessa (target only)</td></tr><tr><td>Steal</td><td>Take up to 2 coins from target</td><td>Captain</td><td>Captain or Ambassador (target only)</td></tr><tr><td>Exchange</td><td>Draw 2 cards, choose which to keep</td><td>Ambassador</td><td>No</td></tr></tbody></table></div>
+      <div class="rule-details" id="responses"><article><h3>What happens during an action?</h3><div class="sequence"><div><span>01</span><b>Declare</b><small>Action + target</small></div><div><span>02</span><b>Challenge</b><small>Any rival may question a character claim</small></div><div><span>03</span><b>Block</b><small>Eligible rivals may claim a counteraction</small></div><div><span>04</span><b>Resolve</b><small>Apply costs and effects</small></div></div></article><article><h3>Challenges have consequences.</h3><p>When a challenged player <b>has</b> the claimed character, they reveal it, shuffle it into the deck, draw a replacement and the challenger loses one influence. Ambassador exchanges also shuffle returned cards.</p><p>When they <b>don't</b> have it, the claimant loses influence and the action or block fails. A challenged Assassin bluff costs no 3-coin fee; a blocked assassination still costs 3.</p><p>Failing a challenge against a genuine Assassin, or bluffing Contessa and getting caught, can cost a victim <b>both influence in one turn</b>. An eliminated player returns any remaining coins to the Treasury.</p><p><b>Ambassador exchange:</b> Draw two cards, choose which to retain, and return the others to the <b>Court deck and shuffle</b>. You cannot choose their position in the deck.</p></article></div>
+      <div class="section-heading tight"><div><h2>A game in <em>three turns.</em></h2></div><p>These examples show the difference between declaring an action, proving a claim and blocking.</p></div>
+      <div class="walk-grid">
+        <article class="walk-card"><span class="walk-step">EXAMPLE 01</span><h3>A simple income.</h3><p>Alex chooses <b>Income</b>. Alex immediately takes <b>1 coin</b> from the Treasury. No character claim, challenge or block is possible.</p></article>
+        <article class="walk-card"><span class="walk-step">EXAMPLE 02</span><h3>Bluffing the Duke.</h3><p>Blair claims <b>Duke</b> to Tax for <b>3 coins</b>. Casey challenges. If Blair has a Duke, Casey loses one influence and Blair swaps the revealed Duke with a random deck card. Blair still gets the tax. If Blair has no Duke, Blair reveals one influence and receives no tax.</p></article>
+        <article class="walk-card"><span class="walk-step">EXAMPLE 03</span><h3>Blocking a steal.</h3><p>Casey claims <b>Captain</b> to Steal up to <b>2 coins</b> from Alex. Alex claims Captain or Ambassador to block it. Casey can accept the block, or challenge it. A truthful block stops the steal; a caught bluff costs Alex influence and the steal continues.</p></article>
+      </div>
+      <div class="section-heading tight"><div><h2>The details that <em>matter.</em></h2></div></div>
+      <div class="rules-faq" id="questions">
+        <details><summary>Can I pretend to have a card I don't hold?</summary><p>Yes. You can claim Duke, Assassin, Captain, or Ambassador for an action, or Duke, Captain, Ambassador, or Contessa for a block. The claim is only checked if someone challenges it.</p></details>
+        <details><summary>Can I challenge a block? What if the blocker lies?</summary><p>Yes. A block is a character claim. If the blocker doesn't have the claimed role, they reveal one influence and the original action continues. If they do, the challenger loses influence and the block succeeds.</p></details>
+        <details><summary>Who can block which action?</summary><p>Any living opponent can claim Duke to block Foreign Aid. Only the intended target can claim Contessa to block an assassination, or Captain or Ambassador to block a steal. Income, Tax, Exchange and Coup have no blocks.</p></details>
+        <details><summary>Can I lose two cards in one turn?</summary><p>Yes. For instance, if you challenge a genuine Assassin and lose, you lose one influence for the failed challenge and can then lose another to the assassination. The same can happen when a bluffing Contessa is caught.</p></details>
+        <details><summary>What if I have only one influence when I Exchange?</summary><p>Draw two Court cards, consider them alongside your one surviving card, keep exactly one, then return the other two and shuffle. No other player sees your choices.</p></details>
+        <details><summary>Can I choose which card to lose? Do revealed cards go back in?</summary><p>You choose which hidden influence to reveal, and that card stays face-up outside the deck. By contrast, proving a claimed role during a challenge makes you shuffle that role back into the Court deck and draw a replacement.</p></details>
+        <details><summary>When must I Coup?</summary><p>At the start of your turn, if you have 10 or more coins, the only legal action is Coup. It costs 7 coins, targets one living rival and cannot be blocked or challenged.</p></details>
+        <details><summary>Do I pay the Assassin if I'm blocked or challenged?</summary><p>A successfully blocked assassination still costs 3 coins. In Coup Arena's action-resolution rules, an Assassin claim exposed as a bluff before the payment stage does not charge the 3 coins; this is the simulator's adjudication.</p></details>
+      </div>
+      <div class="notice"><span class="notice-icon">i</span><div><strong>Ruleset scope</strong><p>Base Coup only: no Inquisitor, no Reformation, and no table-talk alliances. At 2 seats the first player starts with 1 coin and the other with 2. Read the <a href="https://indieboardsandcards.com/our-games/coup/" target="_blank" rel="noopener">original game ↗</a> for extra detail.</p></div></div>
+    </section>
+
+    <!-- BUILD -->
+    <section class="page" id="build" data-page="build" hidden>
+      <div class="page-intro"><h1>Give your bot<br>an <em>edge.</em></h1><p>Just one Python function. The engine calls it whenever your bot must make a decision. You choose how intelligent it becomes.</p></div>
+      <div class="download-hero"><div><h2>Start with a Python template.</h2><p>Copy it to my_bot.py and implement your policy against the legal actions supplied by the simulator.</p><div class="download-actions"><a class="button button-gold" href="downloads/bot_template.py" download>Download bot template</a></div></div><div class="download-stamp"><span>COUP</span><strong>BOT<br>DEVELOPMENT</strong><small>PYTHON 3.11</small></div></div>
+      <div class="section-heading tight"><div><h2>Small API. <em>Big strategy.</em></h2></div><p>Your job is to choose exactly one legal response from the options given to you.</p></div>
+      <div class="code-layout"><div class="code-window"><div class="code-header"><div><span class="traffic">● ● ●</span><strong>bot_template.py</strong><small>PYTHON</small></div><button class="tiny-button" data-copy-target="codeExample">COPY CODE</button></div><pre id="codeExample"><code><span class="cm"># Copy to my_bot.py, choose a name, and implement your strategy.</span>
+<span class="name">BOT_NAME</span> = <span class="str">"My Terrifying Bot"</span>
+<span class="kw">def</span> <span class="fn">decide</span>(obs: dict) -&gt; dict:
+    phase = obs[<span class="str">"phase"</span>]
+    hand = obs[<span class="str">"hand"</span>]
+    options = obs[<span class="str">"options"</span>]
+
+    <span class="kw">if</span> phase == <span class="str">"action"</span>:
+        <span class="kw">if</span> <span class="str">"Duke"</span> <span class="kw">in</span> hand:
+            move = {<span class="str">"action"</span>: <span class="str">"tax"</span>}
+            <span class="kw">if</span> move <span class="kw">in</span> options:
+                <span class="kw">return</span> move
+
+    <span class="cm"># Safe fallback: always a permitted choice.</span>
+    <span class="kw">return</span> options[<span class="num">0</span>]</code></pre><div class="code-foot"><span>MINIMAL PREVIEW — THE DOWNLOAD HAS ALL FIVE DECISIONS</span><span>ONE FILE · ONE FUNCTION · OPTIONAL BOT_NAME</span></div></div><div class="api-panel"><h3>Everything you <em>may</em> know.</h3><div class="api-field"><code>phase</code><span>Why the engine is asking you</span></div><div class="api-field"><code>hand</code><span>Your private cards — nobody else's</span></div><div class="api-field"><code>players</code><span>Public coins, influence, revealed cards</span></div><div class="api-field"><code>history</code><span>All previous publicly visible actions</span></div><div class="api-field"><code>context</code><span>Claim, target, or exchange details</span></div><div class="api-field"><code>options</code><span>Every legal reply in this situation</span></div><div class="api-bottom">↗ Your response must exactly match one dictionary in <code>options</code>.</div></div></div>
+      <div class="section-heading tight"><div><h2>More than just <em>actions.</em></h2></div></div>
+      <div class="phase-grid"><article><span>01</span><h3>Action</h3><p>Choose income, tax, steal, assassination, coup, exchange or foreign aid.</p><code>{"action": "tax"}</code></article><article><span>02</span><h3>Challenge</h3><p>Decide whether another bot's character claim is a bluff.</p><code>{"challenge": true}</code></article><article><span>03</span><h3>Block</h3><p>Stop an action — truthfully or by bluffing.</p><code>{"block": "Contessa"}</code></article><article><span>04</span><h3>Lose influence</h3><p>Select which of your hidden cards must be revealed.</p><code>{"lose_index": 0}</code></article><article><span>05</span><h3>Exchange</h3><p>Choose your retained cards; the engine shuffles the other cards into the Court deck.</p><code>{"keep": [0, 2]}</code></article></div>
+      <div class="practice-intro" id="practice-bots">
+        <div class="section-heading tight"><div><h2>Meet your <em>opponents.</em></h2></div><p>Four reference bots used in the included baseline tournament.</p></div>
+        <div class="practice-roster">
+          <article class="practice-bot practice-starter">
+            <div class="practice-top"><span class="practice-number">01 / THE ALL-ROUNDER</span><span class="practice-emblem" aria-hidden="true">♛</span></div>
+            <h3>Starter Bot</h3><p class="practice-tag">Cautious · Opportunistic</p>
+            <p>Uses the characters it actually holds: <b>taxes with Duke</b>, attacks with Assassin, steals with Captain and takes Foreign Aid when it can. It coups when affordable, typically targeting opponents with fewer influence cards.</p>
+            <p>Usually challenges only when a claim is <b>mathematically impossible</b> (all three copies are accounted for), blocks honestly, and prioritises keeping powerful cards.</p>
+            <code>starter_bot:decide</code>
+          </article>
+          <article class="practice-bot practice-greedy">
+            <div class="practice-top"><span class="practice-number">02 / THE PROFITEER</span><span class="practice-emblem" aria-hidden="true">◈</span></div>
+            <h3>Greedy Bot</h3><p class="practice-tag">Coin-hungry · Bluff-prone</p>
+            <p>Prioritises coups, then <b>Tax</b>, Steal and Foreign Aid. Often claims Duke or Captain <b>without having the card</b>, hoping opponents won't challenge.</p>
+            <p>It targets wealthy opponents and borrows Starter's logic for challenges, blocks, exchanges and card losses.</p>
+            <code>bots:greedy</code>
+          </article>
+          <article class="practice-bot practice-aggressive">
+            <div class="practice-top"><span class="practice-number">03 / THE PROVOCATEUR</span><span class="practice-emblem" aria-hidden="true">⚔</span></div>
+            <h3>Aggressive Bot</h3><p class="practice-tag">Attack-first · Frequent bluffs</p>
+            <p>Favours coups and <b>assassinations</b> against vulnerable opponents. It will claim Assassin or Duke even without those cards.</p>
+            <p>It also makes daring blocks, but <b>never challenges</b> other players. Try exploiting that weakness.</p>
+            <code>bots:aggressive</code>
+          </article>
+          <article class="practice-bot practice-random">
+            <div class="practice-top"><span class="practice-number">04 / THE WILDCARD</span><span class="practice-emblem" aria-hidden="true">✧</span></div>
+            <h3>Random Bot</h3><p class="practice-tag">Unpredictable · Unstrategic</p>
+            <p>Chooses among the <b>legal response options</b> without evaluating whether a move is clever. Sometimes it bluffs, sometimes it challenges, and sometimes it makes terrible decisions.</p>
+            <p>Its selection is reproducible for the same observation, making it useful for comparison tests.</p>
+            <code>bots:random_bot</code>
+          </article>
+        </div>
+        <div class="practice-note"><span aria-hidden="true">*</span><p>Reference policies are defined in <code>bots.py</code> and <code>starter_bot.py</code>.</p></div>
+      </div>
+      <div class="section-heading tight"><div><h2>Test. Refine. <em>Repeat.</em></h2></div></div>
+      <div class="terminal-panel"><div class="terminal-header"><div><span class="terminal-light"></span> COUP ARENA TERMINAL</div><span>WINDOWS / POWERSHELL</span></div><div class="command"><div><small>01 / VALIDATE YOUR BOT OVER 200 GAMES</small><code>python check_bot.py my_bot:decide --games 200</code></div><button class="tiny-button" data-copy="python check_bot.py my_bot:decide --games 200">COPY</button></div><div class="command"><div><small>02 / WATCH YOUR BOT PLAY</small><code>python main.py watch --bots my_bot:decide bots:greedy bots:aggressive bots:random_bot</code></div><button class="tiny-button" data-copy="python main.py watch --bots my_bot:decide bots:greedy bots:aggressive bots:random_bot">COPY</button></div><div class="command"><div><small>03 / RUN A PRACTICE TOURNAMENT WITH REFERENCE BOTS</small><code>python main.py tournament --games 200</code></div><button class="tiny-button" data-copy="python main.py tournament --games 200">COPY</button></div></div>
+
+
+
+      <div class="notice"><span class="notice-icon">✓</span><div><strong>Timeouts, invalid moves, and faults</strong><p>Each decision gets <b>0.5 seconds</b> by default. If a bot crashes, times out, or requests an illegal response, Coup Arena applies a deterministic legal fallback: <b>Income</b> whenever Income is legal, a required <b>Coup</b> at 10+ coins, and otherwise the safest legal response for that phase. Every fallback is recorded as a <b>fault</b> in the tournament results.</p></div></div>
+</section>
+
+    <!-- TOURNAMENT -->
+    <section class="page" id="tournament" data-page="tournament" hidden>
+      <div class="page-intro split"><div><h1>Only one bot<br>takes the <em>crown.</em></h1><p>Compare the four included reference bots. Import a local tournament report to explore another field.</p></div><div class="side-indicator"><span class="status-dot"></span><span id="scoreboardStatus">BASELINE RESULTS</span></div></div>
+      <div class="leaderboard-controls"><div class="result-metrics"><div><small>MATCHES RUN</small><strong id="metricGames">240</strong></div><div><small>BOTS</small><strong id="metricBots">4</strong></div><div><small>PLAYERS / TABLE</small><strong id="metricSeats">4</strong></div><div><small>DRAWS</small><strong id="metricDraws">0</strong></div></div><label class="button button-outline import-button" for="leaderboardFile">IMPORT RESULTS JSON <span aria-hidden="true">↑</span><input id="leaderboardFile" type="file" accept=".json,application/json" class="accessible-file"></label></div>
+      <div class="leaderboard-card" role="table" aria-label="Tournament standings"><div class="leaderboard-head" role="row"><span role="columnheader">RANK</span><span role="columnheader">COMPETITOR</span><span role="columnheader" class="th-games">GAMES</span><span role="columnheader">WINS</span><span role="columnheader">WIN RATE</span></div><div id="leaderboardRows" role="rowgroup"></div><div class="leaderboard-bottom"><span id="leaderboardNote">Recorded results from the included baseline tournament.</span><button id="resetResults" type="button" class="inline-link">RESET SAMPLE ↺</button></div></div>
+      <div id="uploadFeedback" role="status" class="feedback" aria-live="polite"></div>
+      <div id="highlightShelf" class="highlight-shelf" hidden><div class="highlight-title"><h3>Matches worth <em>watching.</em></h3></div><div id="highlightCards" class="highlight-cards"></div></div>
+      <div class="section-heading tight"><div><h2>Measure skill, <em>not one lucky deal.</em></h2></div><p>Many games, fresh cards, rotated seating. Every entrant in the same event plays games with the same number of seats.</p></div>
+      <div class="principle-grid"><article><span>①</span><h3>Many repetitions</h3><p>One game of Coup is noisy. Run thousands to estimate win rates. Repeated deals and seat rotation make the observed differences easier to interpret.</p></article><article><span>②</span><h3>Balanced matchups</h3><p>For larger groups, cycle through different combinations of competitors and systematically rotate seats.</p></article><article><span>③</span><h3>Readable replays</h3><p>The tournament saves a handful of high-drama matches to investigate and share.</p></article></div>
+      <div class="local-run"><div><h3>Reproduce the baseline tournament.</h3><p>Import <code>results/baseline.json</code> above to view the run.</p></div><div class="run-command"><code>python main.py tournament --games 240 --seed 64123 --results results/baseline.json --highlights 0</code><button class="tiny-button" data-copy="python main.py tournament --games 240 --seed 64123 --results results/baseline.json --highlights 0">COPY</button></div></div>
+      <p class="quiet-footnote">This is a local tournament framework, not a live hosted league. Organisers can publish static standings and replay files; online bot uploads and automatic remote execution are not enabled yet.</p>
+    </section>
+
+    <!-- ARENA -->
+    <section class="page" id="arena" data-page="arena" hidden>
+      <div class="page-intro split"><div><h1>Every bluff.<br>Every <em>betrayal.</em></h1><p>Play a recorded Coup game at your own speed. Story mode lingers on dramatic challenges. Jump to challenges, watch coins change hands, see a real face-up character when influence is lost, and follow the path to victory.</p></div><div><a class="button button-outline" href="viewer.html" target="_blank" rel="noopener">FULL-SCREEN VIEWER ↗</a></div></div>
+      <div class="notice"><span class="notice-icon">↗</span><div><strong>How to watch your own match</strong><p>Run <code>python main.py watch</code> from the repository root. Then click <b>FULL-SCREEN VIEWER</b> and <b>Load replay JSON</b>, choosing <code>replays/last_game.json</code> from your computer. The embedded demo is a recorded example; it does not execute bots in your browser.</p></div></div>
+      <div class="viewer-frame"><div class="viewer-bar"><span><span class="status-dot"></span> COUP ARENA / MATCH VIEWER</span><a href="viewer.html" target="_blank" rel="noopener">OPEN IN NEW TAB ↗</a></div><iframe id="replayFrame" title="Coup Arena recorded match replay" src="viewer.html" loading="lazy"></iframe></div>
+      <div class="watch-bottom"><div><h3>Speed-run the tournament. Savour the highlights.</h3><p>Run thousands of simulations without drawing frames, then open any saved replay to see the entire match step by step. Replays contain public information only, so bots' hidden cards stay secret.</p></div><a class="button button-ghost" href="#tournament">VIEW THE LEADERBOARD ↗</a></div>
+    </section>
+  </main>
+  <footer class="footer"><div><a href="#home" class="footer-brand">COUP<span>/</span>ARENA</a><p>A bot tournament about bluffing, probability, and the fine art of deception.</p></div><div class="footer-links"><a href="#rules">Rules</a><a href="#build">Developer kit</a><a href="#tournament">Rankings</a><a href="#arena">Replays</a></div><div class="footer-bottom"><span>INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH THE PUBLISHER OF COUP</span><span>LOCAL SIMULATION</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,3124 @@
+{
+  "format": "coup-arena-replay-v1",
+  "players": [
+    "Starter Bot",
+    "bots:random_bot",
+    "bots:greedy",
+    "bots:aggressive"
+  ],
+  "winner": "Starter Bot",
+  "turns": 19,
+  "events": [
+    {
+      "type": "start",
+      "turn": 0,
+      "message": "Game begins",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 1,
+      "player": 0,
+      "action": "steal",
+      "target": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "block",
+      "turn": 1,
+      "blocker": 1,
+      "actor": 0,
+      "action": "steal",
+      "role": "Captain",
+      "target": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 1,
+      "player": 0,
+      "action": "steal",
+      "reason": "blocked",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 2,
+      "player": 1,
+      "action": "income",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 2,
+      "player": 1,
+      "action": "income",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 3,
+      "player": 2,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "challenge",
+      "turn": 3,
+      "challenger": 1,
+      "claimant": 2,
+      "claim": "Duke",
+      "truthful": false,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 3,
+      "player": 2,
+      "role": "Ambassador",
+      "reason": "caught_bluffing",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 3,
+      "player": 2,
+      "action": "tax",
+      "reason": "successful_challenge",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 4,
+      "player": 3,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "challenge",
+      "turn": 4,
+      "challenger": 1,
+      "claimant": 3,
+      "claim": "Duke",
+      "truthful": false,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 4,
+      "player": 3,
+      "role": "Contessa",
+      "reason": "caught_bluffing",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 4,
+      "player": 3,
+      "action": "tax",
+      "reason": "successful_challenge",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 5,
+      "player": 0,
+      "action": "steal",
+      "target": 2,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "block",
+      "turn": 5,
+      "blocker": 2,
+      "actor": 0,
+      "action": "steal",
+      "role": "Captain",
+      "target": 2,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 5,
+      "player": 0,
+      "action": "steal",
+      "reason": "blocked",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 6,
+      "player": 1,
+      "action": "exchange",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "exchanged",
+      "turn": 6,
+      "player": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 6,
+      "player": 1,
+      "action": "exchange",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 7,
+      "player": 2,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "challenge",
+      "turn": 7,
+      "challenger": 1,
+      "claimant": 2,
+      "claim": "Duke",
+      "truthful": false,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Ambassador"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 7,
+      "player": 2,
+      "role": "Captain",
+      "reason": "caught_bluffing",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "turn": 7,
+      "player": 2,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 7,
+      "player": 2,
+      "action": "tax",
+      "reason": "successful_challenge",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 8,
+      "player": 3,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "challenge",
+      "turn": 8,
+      "challenger": 1,
+      "claimant": 3,
+      "claim": "Duke",
+      "truthful": false,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 8,
+      "player": 3,
+      "role": "Contessa",
+      "reason": "caught_bluffing",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "turn": 8,
+      "player": 3,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 8,
+      "player": 3,
+      "action": "tax",
+      "reason": "successful_challenge",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 9,
+      "player": 0,
+      "action": "steal",
+      "target": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "block",
+      "turn": 9,
+      "blocker": 1,
+      "actor": 0,
+      "action": "steal",
+      "role": "Ambassador",
+      "target": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 9,
+      "player": 0,
+      "action": "steal",
+      "reason": "blocked",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 10,
+      "player": 1,
+      "action": "steal",
+      "target": 0,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "block",
+      "turn": 10,
+      "blocker": 0,
+      "actor": 1,
+      "action": "steal",
+      "role": "Captain",
+      "target": 0,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "challenge",
+      "turn": 10,
+      "challenger": 1,
+      "claimant": 0,
+      "claim": "Captain",
+      "truthful": true,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 10,
+      "player": 1,
+      "role": "Assassin",
+      "reason": "failed_challenge",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 10,
+      "player": 1,
+      "action": "steal",
+      "reason": "blocked",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 11,
+      "player": 0,
+      "action": "foreign_aid",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "block",
+      "turn": 11,
+      "blocker": 1,
+      "actor": 0,
+      "action": "foreign_aid",
+      "role": "Duke",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 11,
+      "player": 0,
+      "action": "foreign_aid",
+      "reason": "blocked",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 12,
+      "player": 1,
+      "action": "income",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 12,
+      "player": 1,
+      "action": "income",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 4,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 13,
+      "player": 0,
+      "action": "foreign_aid",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 4,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 13,
+      "player": 0,
+      "action": "foreign_aid",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 4,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 4,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 14,
+      "player": 1,
+      "action": "income",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 4,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 4,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 14,
+      "player": 1,
+      "action": "income",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 4,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 5,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 15,
+      "player": 0,
+      "action": "assassinate",
+      "target": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 4,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 5,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "paid",
+      "turn": 15,
+      "player": 0,
+      "coins": 3,
+      "action": "assassinate",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 5,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "block",
+      "turn": 15,
+      "blocker": 1,
+      "actor": 0,
+      "action": "assassinate",
+      "role": "Contessa",
+      "target": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 5,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 15,
+      "player": 0,
+      "action": "assassinate",
+      "reason": "blocked",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 5,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 16,
+      "player": 1,
+      "action": "assassinate",
+      "target": 0,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 5,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "paid",
+      "turn": 16,
+      "player": 1,
+      "coins": 3,
+      "action": "assassinate",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 16,
+      "player": 0,
+      "role": "Captain",
+      "reason": "assassinate",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 16,
+      "player": 1,
+      "action": "assassinate",
+      "target": 0,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 17,
+      "player": 0,
+      "action": "foreign_aid",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 17,
+      "player": 0,
+      "action": "foreign_aid",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 18,
+      "player": 1,
+      "action": "foreign_aid",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 18,
+      "player": 1,
+      "action": "foreign_aid",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 4,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 19,
+      "player": 0,
+      "action": "assassinate",
+      "target": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 4,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "challenge",
+      "turn": 19,
+      "challenger": 1,
+      "claimant": 0,
+      "claim": "Assassin",
+      "truthful": true,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 4,
+          "influence": 1,
+          "revealed": [
+            "Assassin"
+          ],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 19,
+      "player": 1,
+      "role": "Ambassador",
+      "reason": "failed_challenge",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 4,
+          "influence": 0,
+          "revealed": [
+            "Assassin",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "turn": 19,
+      "player": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Assassin",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "paid",
+      "turn": 19,
+      "player": 0,
+      "coins": 3,
+      "action": "assassinate",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Assassin",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 19,
+      "player": 0,
+      "action": "assassinate",
+      "target": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Assassin",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "winner",
+      "turn": 19,
+      "player": 0,
+      "name": "Starter Bot",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Assassin",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 2,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Ambassador",
+            "Captain"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Contessa"
+          ],
+          "alive": false
+        }
+      ]
+    }
+  ]
+}

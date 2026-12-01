@@ -1,0 +1,91 @@
+{
+  "format": "coup-arena-tournament-v1",
+  "games": 240,
+  "players_per_game": 4,
+  "seed": 64123,
+  "seating": "balanced-cycle-v1",
+  "decision_timeout_s": 0.5,
+  "drawn_games": 0,
+  "standings": [
+    {
+      "name": "Starter Bot",
+      "played": 240,
+      "wins": 115,
+      "draws": 0,
+      "faults": 0,
+      "seat_counts": [
+        60,
+        60,
+        60,
+        60
+      ],
+      "win_rate": 0.479167
+    },
+    {
+      "name": "bots:greedy",
+      "played": 240,
+      "wins": 63,
+      "draws": 0,
+      "faults": 0,
+      "seat_counts": [
+        60,
+        60,
+        60,
+        60
+      ],
+      "win_rate": 0.2625
+    },
+    {
+      "name": "bots:aggressive",
+      "played": 240,
+      "wins": 55,
+      "draws": 0,
+      "faults": 0,
+      "seat_counts": [
+        60,
+        60,
+        60,
+        60
+      ],
+      "win_rate": 0.229167
+    },
+    {
+      "name": "bots:random_bot",
+      "played": 240,
+      "wins": 7,
+      "draws": 0,
+      "faults": 0,
+      "seat_counts": [
+        60,
+        60,
+        60,
+        60
+      ],
+      "win_rate": 0.029167
+    }
+  ],
+  "highlights": [
+    {
+      "game": 27,
+      "score": 60,
+      "winner": "Starter Bot",
+      "turns": 19,
+      "file": "replays/published_highlight_01.json"
+    },
+    {
+      "game": 64,
+      "score": 60,
+      "winner": "Starter Bot",
+      "turns": 20,
+      "file": "replays/published_highlight_02.json"
+    },
+    {
+      "game": 207,
+      "score": 57,
+      "winner": "bots:greedy",
+      "turns": 20,
+      "file": "replays/published_highlight_03.json"
+    }
+  ],
+  "label": "Baseline simulation"
+}

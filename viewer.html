@@ -1,0 +1,2670 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b110f"><title>Coup Arena · Match replay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2316251e'/%3E%3Ctext x='20' y='30' font-size='30' text-anchor='middle' fill='%23d6bb83'%3EC%3C/text%3E%3C/svg%3E">
+<style>:root{color-scheme:dark;--bg:#0b110f;--panel:#131c18;--line:#34473b;--ink:#f1f0e7;--muted:#adb9ad;--gold:#d6bb83;--danger:#db948a;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}::selection{background:var(--gold);color:var(--bg)}a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}*{scrollbar-color:#647661 #101a15;scrollbar-width:thin}
+.shell{max-width:1500px;margin:auto;padding:24px 32px 32px}header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:20px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;display:grid;place-items:center;border:1px solid #8c7a53;border-radius:12px;color:var(--gold);font:italic 32px Georgia,serif}.brand h1{font:21px Georgia,serif;margin:0;letter-spacing:.06em}.sub{margin:3px 0 0;color:var(--muted);font-size:11px}.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.status{font-size:12px;color:var(--muted);max-width:300px;overflow-wrap:anywhere}.back-link{font-size:12px;color:var(--gold)}
+button,.upload,.speed{border:1px solid #4c5e4e;background:#18271f;color:var(--ink);border-radius:6px;min-height:44px;padding:9px 13px;transition:background .18s,border-color .18s}button:hover:not(:disabled),.upload:hover{background:#26392c;border-color:var(--gold)}button.primary{background:var(--gold);color:#142016;border-color:var(--gold);font-weight:650;min-width:92px}.upload{position:relative;cursor:pointer;font-size:12px}.upload:focus-within{outline:2px solid var(--gold);outline-offset:4px}.upload input,.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.load-error{color:#f1b6a8;font-size:13px;margin:12px 0}.load-error:empty{display:none}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0 24px}.topline h2{font:normal clamp(26px,3vw,38px)/1.15 Georgia,serif;letter-spacing:-.025em;margin:0}.metrics{display:flex;gap:28px}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{font:normal 25px Georgia,serif;font-variant-numeric:tabular-nums;display:block;max-width:180px;overflow-wrap:anywhere}.metric:last-child strong{color:var(--gold)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}.stage{min-width:0;padding:16px;background:var(--panel);border-radius:12px}.stagehead{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:0 4px 12px;font-size:12px;color:var(--gold)}.stagehead .hint{color:var(--muted);font-size:11px}.table{position:relative;isolation:isolate;height:600px;border:1px solid #3b5141;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at center,#233d2d,#14271e 65%,#102018)}.table::after{content:"";position:absolute;inset:36px;border:1px solid #61765555;border-radius:42%;pointer-events:none;z-index:-1}.table-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:20px;text-align:center;color:var(--gold)}.table-mark small{display:block;font-size:10px;letter-spacing:.08em;margin-top:6px}.treasury-seal{width:40px;height:40px;margin:auto;display:grid;place-items:center;border:1px solid #ab9566;border-radius:50%;font:italic 24px Georgia,serif;box-shadow:0 4px 0 #14261b,0 5px 0 #756a48}.deck-seal{width:30px;height:42px;margin:auto;display:grid;place-items:center;border:1px solid #a7976f;border-radius:4px;background:#1d3528;box-shadow:3px 3px 0 #102117,4px 4px 0 #8d815e;color:var(--gold);font:24px Georgia,serif}.table.many-seats{height:850px}.many-seats .table-mark{top:7%}
+.seat{position:absolute;z-index:2;width:var(--seat-width,220px);transform:translate(-50%,-50%);padding:14px;background:#101e17;border:1px solid #56664d;border-radius:10px;min-height:204px;transition:border-color .2s}.seat.acting{border-color:var(--gold);background:#1d2c20}.seat.targeted{border-color:var(--danger)}.seat.responding{border-color:#aabdd2}.seat.eliminated{background:#142019;border-color:#3d4b3d}.seat.eliminated .playername{color:var(--muted)}.seat.is-winner{border-color:var(--gold);background:#2c3020}.seathead{display:flex;justify-content:space-between;align-items:start;gap:6px}.playername{font-size:14px;font-weight:650;overflow-wrap:anywhere;min-width:0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.chip{color:var(--muted);font-size:10px;flex-shrink:0}.seatrole{color:var(--gold);font-size:10px;letter-spacing:.04em;margin:5px 0 8px}.targeted .seatrole{color:#efb4a9}.responding .seatrole{color:#bdccdf}.eliminated .seatrole{color:var(--muted)}.seatmeta{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:10px;border-bottom:1px solid #3f513b}.coinpile{display:flex;align-items:center;gap:5px}.coin-token{width:15px;height:15px;border:1px solid #d4b777;border-radius:50%;background:#88703d;box-shadow:inset 0 0 0 2px #253121}.coin-total{font-size:19px;line-height:1;font-weight:600;color:#ecdbb2;font-variant-numeric:tabular-nums}.coin-delta{font-size:11px}.coin-delta.plus{color:#b7d6ae}.coin-delta.minus{color:#edb1a5}.influence-count{font-size:11px;color:var(--muted);white-space:nowrap}.card-hand{display:flex;gap:8px;margin-top:10px}.court-card{position:relative;width:64px;height:88px;flex:0 1 64px;border:1px solid #aa9b70;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;background:#1a3225}.court-card::before{content:"";position:absolute;inset:4px;border:1px solid currentColor;border-radius:2px;opacity:.3;pointer-events:none}.court-card.back{color:#c4b47e;background:#193627}.court-card.back .face-sigil{width:36px;height:36px;transform:rotate(45deg);border:1px solid #95875e;display:grid;place-items:center}.court-card.back .face-sigil::before{content:"";width:22px;height:22px;border:1px solid #95875e}.court-card.face{background:var(--card-bg,#282a20);color:var(--accent);border-color:var(--accent)}.role-icon{width:36px;height:36px;display:block;color:inherit}.face-name{font:11px Georgia,serif;line-height:1.2;margin-top:3px;color:#f5efdf;text-align:center}.face-state{font-size:8px;letter-spacing:.08em;color:var(--accent);margin-top:3px;text-transform:uppercase}.card-key{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.3}.court-card.just-revealed{animation:cardReveal var(--motion-duration,600ms) var(--ease) both}@keyframes cardReveal{from{transform:perspective(400px) rotateY(-85deg);opacity:.4}to{transform:perspective(400px) rotateY(0);opacity:1}}
+.commentary-dock{margin-top:16px;padding:20px 4px 14px;min-height:166px;border-bottom:1px solid var(--line)}.central{display:flex;align-items:flex-start;gap:16px}.action-glyph{color:var(--gold);width:44px;height:44px;display:grid;place-items:center;flex:0 0 44px;border:1px solid #756b4d;border-radius:50%;font:24px Georgia,serif}.action-glyph svg{width:26px;height:26px}.commentary-copy{min-width:0;flex:1}.round{font-size:11px;color:var(--muted);letter-spacing:.06em}.event{font:normal clamp(23px,2.5vw,31px)/1.2 Georgia,serif;margin:5px 0 0;overflow-wrap:anywhere;letter-spacing:-.02em}.spot-people{margin-top:7px;font-size:13px;color:#e5d1a7;overflow-wrap:anywhere}.note{color:#bfcbbd;font-size:13px;line-height:1.65;margin-top:6px;max-width:68ch}.delta-line{color:#c3d7b3;font-size:12px;margin-top:7px;overflow-wrap:anywhere}.reveal-banner{display:inline-flex;align-items:center;gap:12px;border:1px solid #7c6950;border-radius:6px;padding:10px 14px;margin-top:12px;color:var(--accent)}.reveal-banner.confirmed{border-color:#7e9a78}.reveal-text{display:flex;flex-direction:column}.reveal-kicker{font-size:10px;color:var(--muted)}.reveal-role{font:20px Georgia,serif;color:var(--ink)}.challenge-result{color:#e5c588;font-size:12px;margin-top:10px;font-weight:650}.champion-seal{color:var(--gold);display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid #786b49}.champion-seal svg{width:46px;height:46px}.champion-seal strong{font:normal 27px Georgia,serif;overflow-wrap:anywhere}.champion-seal small{display:block;color:var(--muted);font-size:11px}.commentary-dock[data-kind="winner"] .event{color:var(--gold)}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px 0 0}.progress{flex:1;min-width:100px;height:44px;accent-color:var(--gold);cursor:pointer}.counter{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:62px}.ctrl-label{color:var(--muted);font-size:12px}.speed{font-size:12px;max-width:160px}#highlight{font-size:12px;color:var(--gold)}.sidebar{border-top:1px solid var(--line);min-width:0}.sidebarheader{padding:16px 0}.sidebarheader h3{font:24px Georgia,serif;margin:0}.sidebarheader p{color:var(--muted);font-size:12px;margin:6px 0 12px}.timeline-filter{width:100%;font-size:12px}.feed{height:685px;overflow-y:auto;overscroll-behavior:contain;position:relative}.entry{width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);gap:3px 10px;text-align:left;border:0;border-bottom:1px solid #2a3d2f;border-radius:0;padding:14px 10px;background:transparent}.entry:hover:not(:disabled){background:#1a2d21}.entry.selected{background:#263b2c;box-shadow:inset 1px 0 var(--gold)}.entry.future{color:#a6b4a6}.entry .timeline-symbol{grid-row:span 2;color:var(--gold);padding-top:2px}.timeline-symbol svg{width:22px;height:22px}.entry .turn{color:var(--muted);font-size:10px}.entry .desc{font-size:12px;line-height:1.5;overflow-wrap:anywhere}.entry[hidden]{display:none}.foot{font-size:12px;color:var(--muted);max-width:100ch;line-height:1.8;margin:20px 0 0}.kbd{border:1px solid #4c5f4d;border-radius:3px;padding:2px 5px;color:var(--ink)}
+.motion-layer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}.flying-coin{position:absolute;width:23px;height:23px;border:1px solid #f1d99f;border-radius:50%;background:#b39451;box-shadow:inset 0 0 0 3px #806a3e,0 4px 8px #0005}.flying-card{position:absolute;width:32px;height:46px;border:1px solid #c7b581;border-radius:4px;background:#274533;box-shadow:inset 0 0 0 3px #173024,inset 0 0 0 4px #8a805c}.action-shock{position:absolute;width:90px;height:90px;border:1px solid var(--shock);border-radius:50%;transform:translate(-50%,-50%)}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 260px}.shell{padding:20px}.stagehead .hint{display:none}.seat{padding:12px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.feed{height:300px}.sidebarheader{display:grid;grid-template-columns:1fr 180px;gap:0 16px}.sidebarheader p{grid-column:1;margin-bottom:0}.timeline-filter{grid-column:2;grid-row:1/3;align-self:center}.table{height:600px}.metrics{gap:20px}.metric:last-child{display:none}}
+@media(max-width:540px){.shell{padding:14px 12px 24px}header{align-items:start;gap:12px;flex-wrap:wrap}.tools{width:100%;justify-content:space-between}.brand h1{font-size:20px}.topline{padding:24px 0 20px;gap:12px}.topline h2{font-size:26px}.metrics{gap:12px}.metric strong{font-size:22px}.metric span{font-size:10px}.stage{padding:8px}.stagehead{padding:4px 2px 10px;font-size:11px}.table{height:620px}.table::after{inset:25px 14px}.seat{padding:9px;min-height:200px}.playername{font-size:12px}.seatmeta{flex-wrap:wrap;gap:7px}.influence-count{font-size:10px}.card-hand{gap:5px}.court-card{height:77px;min-width:0}.role-icon{width:30px;height:30px}.face-name{font-size:10px;letter-spacing:-.02em}.face-state{font-size:8px}.coin-total{font-size:18px}.card-key{font-size:10px}.commentary-dock{padding:18px 4px 14px;min-height:200px}.central{gap:10px}.action-glyph{width:34px;height:34px;flex-basis:34px}.event{font-size:25px}.note{font-size:13px}.controls{gap:7px}.progress{order:5;flex-basis:calc(100% - 80px)}.counter{order:6}.ctrl-label{margin-left:auto}.speed{max-width:137px}#highlight{order:7;width:100%}.sidebarheader{grid-template-columns:1fr}.timeline-filter{grid-row:auto;grid-column:1;margin-top:12px}.table-mark{gap:16px}.reveal-banner{padding:8px;gap:8px}.reveal-kicker{font-size:9px}.foot{font-size:11px}.seat .chip{display:none}.back-link{margin-left:auto}}
+@media(max-width:350px){.face-name{font-size:8.5px}.court-card{height:70px}.seat{padding:7px}.seatmeta{display:block}.influence-count{display:block;margin-top:7px}.card-hand{gap:4px}.metrics{display:none}.speed{max-width:126px}.ctrl-label{font-size:11px}}
+@media(max-width:540px){.controls{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;gap:10px}#prev{grid-column:1;grid-row:1}#play{grid-column:2;grid-row:1}#next{grid-column:3;grid-row:1;width:44px;justify-self:end}.progress{grid-column:1/3;grid-row:2;width:100%;min-width:0}.counter{grid-column:3;grid-row:2;text-align:right}.ctrl-label{grid-column:1;grid-row:3;margin:0}.controls .speed{grid-column:2/4;grid-row:3;max-width:none;width:100%}#highlight{grid-column:1/-1;grid-row:4}.timeline-filter{max-width:none}}
+@media(max-width:540px){.seat .chip{display:block;font-size:10px;color:var(--gold)}}
+/* Public role cues share the physical-card palette; neutral events retain gold. */
+.action-glyph{color:var(--event-accent,var(--gold));border-color:color-mix(in srgb,var(--event-accent,var(--gold)) 55%,var(--line))}
+.entry .timeline-symbol{color:var(--event-accent,var(--gold))}
+.entry.selected{box-shadow:inset 1px 0 var(--event-accent,var(--gold))}
+.reveal-role{color:var(--accent,var(--ink))}
+.reveal-banner:not(.confirmed){border-color:color-mix(in srgb,var(--accent,var(--gold)) 55%,var(--line))}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.motion-layer{display:none}}
+</style></head><body><div class="shell">
+<header><div class="brand"><div class="logo" aria-hidden="true">C</div><div><h1>COUP ARENA</h1><p class="sub">The match room</p></div></div>
+<div class="tools"><span class="status" id="loaded" role="status">Built-in demonstration</span><label class="upload">Load replay JSON<input id="file" type="file" accept=".json,application/json"></label></div></header>
+<p class="load-error" id="loadError" role="alert"></p><p class="sr-only" id="actionStatus" role="status" aria-atomic="true"></p>
+<div class="topline"><h2 id="heading">A contest of influence</h2><div class="metrics"><div class="metric"><span>Turn</span><strong id="turnnum">0</strong></div><div class="metric"><span>In the court</span><strong id="alive">4</strong></div><div class="metric"><span>Champion</span><strong id="winner">—</strong></div></div></div>
+<main class="layout"><section class="stage" aria-label="Coup match board"><div class="stagehead"><span>The council table</span><span class="hint">Gold: acting · Rose: targeted · Blue: responding</span></div>
+<div class="table" id="table"><div class="table-mark" aria-hidden="true"><div><div class="treasury-seal">C</div><small>Treasury</small></div><div><div class="deck-seal">C</div><small>Court deck</small></div></div><div class="motion-layer" id="motionLayer" aria-hidden="true"></div></div>
+<section class="commentary-dock" aria-label="Current match action"><div class="central"><div class="action-glyph" id="actionGlyph" aria-hidden="true"></div><div class="commentary-copy"><div class="round" id="round"></div><h3 class="event" id="event">A contest of influence</h3><div class="spot-people" id="spotPeople"></div><div class="note" id="note"></div><div id="revealBanner"></div><div class="delta-line" id="deltaLine"></div></div></div></section>
+<div class="controls" role="group" aria-label="Replay playback"><button id="prev" aria-label="Previous event">←</button><button id="play" class="primary" aria-pressed="false">Play</button><button id="next" aria-label="Next event">→</button><input class="progress" id="seek" type="range" min="0" max="1" value="0" aria-label="Event timeline"><span class="counter" id="counter">1 / 1</span><label class="ctrl-label" for="speed">Speed</label><select class="speed" id="speed"><option value="3200">0.5× · Thoughtful</option><option value="1600" selected>1× · Story</option><option value="700">2× · Quick</option><option value="220">5× · Skim</option></select><button id="highlight">Next highlight →</button></div></section>
+<aside class="sidebar" aria-label="Event navigation"><div class="sidebarheader"><h3>Match journal</h3><p>Explore each move. Future details stay concealed.</p><select id="eventFilter" class="speed timeline-filter" aria-label="Filter match journal"><option value="all">All events</option><option value="highlights">Key moments</option></select></div><div class="feed" id="feed"></div></aside></main>
+<p class="foot">Face-down cards stay secret. Face-up cards are permanently lost influence; a verified challenge card returns to the deck. Use <span class="kbd">←</span> <span class="kbd">→</span> to step, or <span class="kbd">Space</span> to play / pause. You can select any journal event to reveal that moment.</p>
+</div><script id="demo" type="application/json">{
+  "format": "coup-arena-replay-v1",
+  "players": [
+    "Starter Bot",
+    "bots:greedy",
+    "bots:aggressive",
+    "bots:random_bot"
+  ],
+  "winner": "bots:greedy",
+  "turns": 16,
+  "events": [
+    {
+      "type": "start",
+      "turn": 0,
+      "message": "Game begins",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 1,
+      "player": 0,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 1,
+      "player": 0,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 2,
+      "player": 1,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 2,
+      "player": 1,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 3,
+      "player": 2,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "challenge",
+      "turn": 3,
+      "challenger": 3,
+      "claimant": 2,
+      "claim": "Duke",
+      "truthful": false,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 3,
+      "player": 2,
+      "role": "Contessa",
+      "reason": "caught_bluffing",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 3,
+      "player": 2,
+      "action": "tax",
+      "reason": "successful_challenge",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 4,
+      "player": 3,
+      "action": "exchange",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "exchanged",
+      "turn": 4,
+      "player": 3,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 4,
+      "player": 3,
+      "action": "exchange",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 5,
+      "player": 0,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "challenge",
+      "turn": 5,
+      "challenger": 3,
+      "claimant": 0,
+      "claim": "Duke",
+      "truthful": true,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 5,
+      "player": 3,
+      "role": "Captain",
+      "reason": "failed_challenge",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 5,
+      "player": 0,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 6,
+      "player": 1,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 5,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 6,
+      "player": 1,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 7,
+      "player": 2,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "challenge",
+      "turn": 7,
+      "challenger": 3,
+      "claimant": 2,
+      "claim": "Duke",
+      "truthful": false,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Contessa"
+          ],
+          "alive": true
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 7,
+      "player": 2,
+      "role": "Ambassador",
+      "reason": "caught_bluffing",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 2,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "turn": 7,
+      "player": 2,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 7,
+      "player": 2,
+      "action": "tax",
+      "reason": "successful_challenge",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 8,
+      "player": 3,
+      "action": "exchange",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "exchanged",
+      "turn": 8,
+      "player": 3,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 8,
+      "player": 3,
+      "action": "exchange",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 9,
+      "player": 0,
+      "action": "coup",
+      "target": 3,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "paid",
+      "turn": 9,
+      "player": 0,
+      "coins": 7,
+      "action": "coup",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 9,
+      "player": 3,
+      "role": "Assassin",
+      "reason": "coup",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 2,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "turn": 9,
+      "player": 3,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 9,
+      "player": 0,
+      "action": "coup",
+      "target": 3,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 10,
+      "player": 1,
+      "action": "coup",
+      "target": 0,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 8,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "paid",
+      "turn": 10,
+      "player": 1,
+      "coins": 7,
+      "action": "coup",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 10,
+      "player": 0,
+      "role": "Captain",
+      "reason": "coup",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 10,
+      "player": 1,
+      "action": "coup",
+      "target": 0,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 11,
+      "player": 0,
+      "action": "foreign_aid",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 1,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 11,
+      "player": 0,
+      "action": "foreign_aid",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 12,
+      "player": 1,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 1,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 12,
+      "player": 1,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 4,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 13,
+      "player": 0,
+      "action": "assassinate",
+      "target": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 3,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 4,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "paid",
+      "turn": 13,
+      "player": 0,
+      "coins": 3,
+      "action": "assassinate",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 4,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "block",
+      "turn": 13,
+      "blocker": 1,
+      "actor": 0,
+      "action": "assassinate",
+      "role": "Contessa",
+      "target": 1,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 4,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action_cancelled",
+      "turn": 13,
+      "player": 0,
+      "action": "assassinate",
+      "reason": "blocked",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 4,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 14,
+      "player": 1,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 4,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 14,
+      "player": 1,
+      "action": "tax",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 7,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 15,
+      "player": 0,
+      "action": "foreign_aid",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 7,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 15,
+      "player": 0,
+      "action": "foreign_aid",
+      "target": null,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 7,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "action",
+      "turn": 16,
+      "player": 1,
+      "action": "coup",
+      "target": 0,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 7,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "paid",
+      "turn": 16,
+      "player": 1,
+      "coins": 7,
+      "action": "coup",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 1,
+          "revealed": [
+            "Captain"
+          ],
+          "alive": true
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "lost_influence",
+      "turn": 16,
+      "player": 0,
+      "role": "Assassin",
+      "reason": "coup",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 2,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "eliminated",
+      "turn": 16,
+      "player": 0,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "resolved",
+      "turn": 16,
+      "player": 1,
+      "action": "coup",
+      "target": 0,
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    },
+    {
+      "type": "winner",
+      "turn": 16,
+      "player": 1,
+      "name": "bots:greedy",
+      "players": [
+        {
+          "id": 0,
+          "name": "Starter Bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        },
+        {
+          "id": 1,
+          "name": "bots:greedy",
+          "coins": 0,
+          "influence": 2,
+          "revealed": [],
+          "alive": true
+        },
+        {
+          "id": 2,
+          "name": "bots:aggressive",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Contessa",
+            "Ambassador"
+          ],
+          "alive": false
+        },
+        {
+          "id": 3,
+          "name": "bots:random_bot",
+          "coins": 0,
+          "influence": 0,
+          "revealed": [
+            "Captain",
+            "Assassin"
+          ],
+          "alive": false
+        }
+      ]
+    }
+  ]
+}</script><script>(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  let record,step=0,timer=null,animations=[],outcomeTimer=null,loadVersion=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const prettyName=name=>String(name??'?').replace(/^bots:/,'').replace(/:decide$/,'').replace(/_bot$/,'').replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
+  const capitalize=s=>String(s||'').replaceAll('_',' ').replace(/^./,s=>s.toUpperCase());
+  const roles={
+    Duke:{accent:'#B898E8',bg:'#2b2338',path:'M7 28 4 12l9 7 7-12 7 12 9-7-3 16ZM8 33h24M12 24h16'},
+    Assassin:{accent:'#F0F0E6',bg:'#2a2d27',path:'m20 4 5 18-5 5-5-5ZM11 25l18 0M20 27v9M16 35h8'},
+    Captain:{accent:'#72AEEB',bg:'#1c2a38',path:'m20 4 5 11 11 5-11 5-5 11-5-11L4 20l11-5ZM20 12v16M12 20h16'},
+    Ambassador:{accent:'#E7C35A',bg:'#302c19',path:'m14 7 10 13-10 13L4 20ZM26 7l10 13-10 13-10-13ZM14 7h12M14 33h12'},
+    Contessa:{accent:'#E67C83',bg:'#332024',path:'M20 4 34 10v10c0 8-8 13-14 17C14 33 6 28 6 20V10ZM20 12v16M13 20h14'}
+  };
+  const symbols={coins:'M20 6a14 14 0 1 0 0 28 14 14 0 0 0 0-28ZM20 12v16M15 16h8a4 4 0 0 1 0 8h-8',
+    challenge:'m20 5 15 28H5ZM20 14v9M20 27v1',block:roles.Contessa.path,
+    exchange:'M6 14h27l-7-7M34 26H7l7 7',loss:'M11 6h18v28H11ZM6 6l28 28',
+    arrow:'M7 20h26M23 10l10 10-10 10',check:'m8 20 8 8 17-17',cross:'m10 10 20 20M30 10 10 30',start:'m20 5 15 15-15 15L5 20Z'};
+  function icon(path){return `<svg class="role-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`}
+  const roleGlyph=role=>icon(roles[role]?.path||symbols.start);
+  const roleAccent=role=>roles[role]?.accent||'#d6bb83';
+  const actions={income:{name:'Income',detail:'Take 1 coin. Income cannot be challenged or blocked.'},foreign_aid:{name:'Foreign aid',detail:'Take 2 coins unless an opponent claims Duke to block.'},tax:{name:'Tax',role:'Duke',detail:'Claim Duke to collect 3 coins. Any opponent may challenge.'},exchange:{name:'Exchange',role:'Ambassador',detail:'Claim Ambassador to exchange cards privately with the Court deck.'},steal:{name:'Steal',role:'Captain',detail:'Claim Captain to take up to 2 coins. The target may block with Captain or Ambassador.'},assassinate:{name:'Assassinate',role:'Assassin',detail:'Claim Assassin to attack for 3 coins. The target may claim Contessa to block.'},coup:{name:'Coup',detail:'Pay 7 coins to remove one influence. A coup cannot be challenged or blocked.'}};
+  const highlights=new Set(['challenge','block','lost_influence','eliminated','action_cancelled','block_failed','winner']);
+  const eventTypes=new Set(['start','action','challenge','block','lost_influence','eliminated','paid','action_cancelled','block_failed','exchanged','resolved','winner','bot_fault']);
+  const who=(e,id)=>id==null?'':prettyName(e.players[id]?.name);
+  // Colour only explicitly public claims/actions, never a player's hidden hand.
+  function eventRole(e){
+    if(e.type==='challenge')return e.claim;
+    if(e.type==='block'||e.type==='lost_influence')return e.role;
+    if(['action','resolved','paid'].includes(e.type))return actions[e.action]?.role;
+    if(e.type==='exchanged')return 'Ambassador';
+    return null;
+  }
+  function glyph(e){
+    if(e.type==='winner')return roleGlyph('Duke');
+    if(e.type==='block')return roleGlyph(e.role);
+    if(e.type==='action'&&actions[e.action]?.role)return roleGlyph(actions[e.action].role);
+    const key={challenge:'challenge',block:'block',lost_influence:'loss',eliminated:'cross',paid:'coins',action_cancelled:'cross',block_failed:'cross',exchanged:'exchange',resolved:'check',start:'start'}[e.type];
+    return icon(symbols[key||(['income','foreign_aid'].includes(e.action)?'coins':'arrow')]);
+  }
+  function courtCard(role,fresh=false){
+    if(!role)return '<span class="court-card back" role="img" aria-label="Hidden influence"><span class="face-sigil" aria-hidden="true"></span></span>';
+    return `<span class="court-card face ${fresh?'just-revealed':''}" style="--accent:${roleAccent(role)};--card-bg:${roles[role].bg}" role="img" aria-label="${role}, permanently lost"><span class="face-sigil">${roleGlyph(role)}</span><span class="face-name">${role}</span><span class="face-state">Lost</span></span>`;
+  }
+  function summarize(e){switch(e.type){
+    case 'start':return 'The game begins';
+    case 'action':return `${who(e,e.player)} declares ${actions[e.action].name}${e.target==null?'':` against ${who(e,e.target)}`}`;
+    case 'challenge':return `${who(e,e.challenger)} challenges ${who(e,e.claimant)} — ${e.truthful?'truthful claim':'bluff caught'}`;
+    case 'block':return `${who(e,e.blocker)} claims ${e.role} to block ${who(e,e.actor)}`;
+    case 'lost_influence':return `${who(e,e.player)} loses ${e.role}`;
+    case 'eliminated':return `${who(e,e.player)} is eliminated`;
+    case 'paid':return `${who(e,e.player)} pays ${e.coins} coins`;
+    case 'exchanged':return `${who(e,e.player)} exchanges cards privately`;
+    case 'winner':return `${prettyName(e.name)} wins the match`;
+    case 'bot_fault':return `${who(e,e.player)} uses an engine fallback`;
+    default:return `${capitalize(e.action||e.type)} ${e.type==='action_cancelled'?'cancelled':e.type==='block_failed'?'exposed':'complete'}`;
+  }}
+  function headline(e){return e.type==='action'?actions[e.action].name:e.type==='resolved'?`${actions[e.action].name} complete`:({start:'A contest of influence',challenge:e.truthful?'The claim holds.':'A bluff, exposed.',block:'A claim in defence',lost_influence:'Influence lost',eliminated:'Out of the court',paid:'The price of a move',action_cancelled:'The action is stopped',block_failed:'The defence falls',exchanged:'A new hand. Same secrets.',winner:'The court has a champion.'}[e.type]||capitalize(e.type))}
+  function description(e){switch(e.type){
+    case 'start':return 'Two hidden cards. Every claim is a choice. Advance through the match to see who survives.';
+    case 'action':return actions[e.action].detail;
+    case 'challenge':return e.truthful?`${who(e,e.claimant)} proves ${e.claim}, returns that card to the deck and draws a hidden replacement. ${who(e,e.challenger)} must lose influence.`:`${who(e,e.claimant)} cannot prove ${e.claim}. The bluff is caught; the claimant must lose influence.`;
+    case 'block':return `${who(e,e.blocker)} claims ${e.role} to stop ${who(e,e.actor)}’s ${actions[e.action].name.toLowerCase()}. This claim can still be challenged.`;
+    case 'lost_influence':return `${who(e,e.player)} reveals ${e.role}. This influence is permanently out of play.`;
+    case 'eliminated':return 'Both influence cards are lost. Their public cards stay at the table; any remaining coins return to the Treasury.';
+    case 'paid':return `${e.coins} coins leave ${who(e,e.player)}’s treasury. ${e.action==='assassinate'?'A blocked assassination still costs 3 coins.':'The cost is recorded separately from its outcome.'}`;
+    case 'resolved':return ['coup','assassinate'].includes(e.action)?`The ${actions[e.action].name.toLowerCase()} against ${who(e,e.target)} is complete. Any influence losses are shown in their own reveal events.`:e.action==='steal'?`${who(e,e.player)}’s steal resolves against ${who(e,e.target)}. Only coins actually transferred are shown.`:e.action==='exchange'?'The private exchange is complete. No card identities are disclosed.':`${who(e,e.player)} collects coins from the Treasury. The balance change below is taken from the replay.`;
+    case 'exchanged':return 'Two face-down cards arrive from the Court deck. The player keeps their remaining influence count and returns two cards. Every choice stays private.';
+    case 'action_cancelled':return e.reason==='blocked'?'A surviving block stops the action.':'A successful challenge stops the action.';
+    case 'block_failed':return 'The blocking claim was a bluff. The original action can now proceed.';
+    case 'winner':return 'The last player with influence takes the crown. The remaining hand stays secret.';
+    default:return 'A public event from the match.';
+  }}
+  function participants(e){if(e.type==='challenge')return `${who(e,e.challenger)} challenges ${who(e,e.claimant)}`;if(e.type==='block')return `${who(e,e.blocker)} blocks ${who(e,e.actor)}`;if(e.type==='winner')return prettyName(e.name);return `${who(e,e.player)}${e.target==null?'':` → ${who(e,e.target)}`}`}
+  function eventDuration(e){const weight=e.type==='exchanged'?1.8:highlights.has(e.type)?1.65:e.type==='action'?1.15:1;return Math.round(Number($('speed').value)*weight)}
+  function stopMotion(){clearTimeout(outcomeTimer);outcomeTimer=null;animations.forEach(a=>a.cancel());animations=[];$('motionLayer').replaceChildren()}
+  function animate(node,frames,duration,delay=0){if(reduced.matches||!node.animate)return;const a=node.animate(frames,{duration,delay,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});animations.push(a);return a}
+  function seatPositions(n){const board=$('table');board.classList.toggle('many-seats',n>4);const width=board.clientWidth;board.style.setProperty('--seat-width',Math.min(236,(width-30)/2)+'px');if(n===2)return [[50,23],[50,77]];if(n===3)return [[25,23],[75,23],[50,77]];if(n===4)return [[25,23],[75,23],[75,77],[25,77]];return Array.from({length:n},(_,i)=>[i===n-1&&n%2?50:i%2?75:25,25+Math.floor(i/2)*29])}
+  function animateMovement(e,prev){
+    if(reduced.matches||!prev)return;
+    const board=$('table'),rect=board.getBoundingClientRect(),layer=$('motionLayer'),budget=eventDuration(e)*.75;
+    const point=selector=>{const r=board.querySelector(selector).getBoundingClientRect();return [r.left+r.width/2-rect.left,r.top+r.height/2-rect.top]};
+    const seat=i=>point(`[data-seat="${i}"] .coinpile`),bank=point('.treasury-seal'),deck=point('.deck-seal');
+    const fly=(from,to,count,kind,returning=false)=>{for(let n=0;n<count;n++){
+      const node=document.createElement('span');node.className=kind;node.dataset.from=from.join(',');node.dataset.to=to.join(',');node.style.left=from[0]-12+n*3+'px';node.style.top=from[1]-12+'px';layer.append(node);
+      const dx=to[0]-from[0],dy=to[1]-from[1];
+      const frames=returning?[{transform:'translate(0,0) rotate(-8deg)',opacity:0},{transform:`translate(${dx}px,${dy}px) rotate(${n?14:-14}deg)`,opacity:1,offset:.4},{transform:`translate(${dx}px,${dy}px) rotate(${n?-14:14}deg)`,opacity:1,offset:.65},{transform:'translate(0,0) rotate(0)',opacity:0}]:[{transform:'translate(0,0) scale(.8)',opacity:0},{transform:`translate(${dx*.5}px,${dy*.5-24}px) scale(1)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.8)`,opacity:0}];
+      const a=animate(node,frames,budget*.85,n*budget*.02);if(a)a.onfinish=()=>node.remove();
+    }};
+    const moved=e.players.map((p,i)=>p.coins-prev[i].coins);
+    if(e.type==='resolved'&&e.action==='steal')fly(seat(e.target),seat(e.player),Math.min(2,Math.max(0,-moved[e.target]),Math.max(0,moved[e.player])),'flying-coin');
+    else if(e.type==='resolved'&&['income','foreign_aid','tax'].includes(e.action))fly(bank,seat(e.player),Math.min(3,Math.max(0,moved[e.player])),'flying-coin');
+    else if(e.type==='paid'||e.type==='eliminated')fly(seat(e.player),bank,Math.min(7,Math.max(0,-moved[e.player])),'flying-coin');
+    if(e.type==='exchanged')fly(deck,seat(e.player),2,'flying-card',true);
+    const focus=e.type==='block'?e.blocker:e.type==='lost_influence'||e.type==='eliminated'||e.type==='winner'?e.player:e.type==='action'&&['coup','assassinate'].includes(e.action)?e.target:null;
+    if(focus!=null){const target=board.querySelector(`[data-seat="${focus}"]`);animate(target,[{filter:'brightness(1.35)'},{filter:'brightness(1)'}],Math.min(700,budget));}
+  }
+  function updateTimeline(pending=false){$('feed').querySelectorAll('.entry').forEach((button,i)=>{
+    const e=record.events[i],future=i>step||(pending&&i===step),selected=i===step;
+    const role=future?null:eventRole(e);
+    if(role)button.style.setProperty('--event-accent',roleAccent(role));else button.style.removeProperty('--event-accent');
+    button.classList.toggle('selected',selected);button.classList.toggle('future',future);button.setAttribute('aria-current',selected?'step':'false');
+    const label=future?`Event ${i+1} · Select to reveal`:summarize(e);
+    button.innerHTML=`<span class="timeline-symbol" aria-hidden="true">${future?icon(symbols.start):glyph(e)}</span><span class="turn">${future?'Not yet viewed':`Turn ${e.turn} · ${capitalize(e.type)}`}</span><span class="desc">${escapeHtml(label)}</span>`;
+    button.setAttribute('aria-label',`Event ${i+1}: ${label}`);button.hidden=$('eventFilter').value==='highlights'&&!highlights.has(e.type)&&!selected;
+  });const chosen=$('feed').querySelector('.selected');if(chosen){const feed=$('feed');if(chosen.offsetTop<feed.scrollTop)feed.scrollTop=chosen.offsetTop;else if(chosen.offsetTop+chosen.offsetHeight>feed.scrollTop+feed.clientHeight)feed.scrollTop=chosen.offsetTop+chosen.offsetHeight-feed.clientHeight}}
+  function outcome(e){$('event').textContent=headline(e);$('note').textContent=description(e);$('revealBanner').innerHTML=e.type==='lost_influence'?`<span class="reveal-banner" style="--accent:${roleAccent(e.role)}">${roleGlyph(e.role)}<span class="reveal-text"><span class="reveal-kicker">PERMANENTLY REVEALED</span><span class="reveal-role">${e.role}</span></span></span>`:e.type==='challenge'&&e.truthful?`<span class="reveal-banner confirmed" style="--accent:${roleAccent(e.claim)}">${roleGlyph(e.claim)}<span class="reveal-text"><span class="reveal-kicker">CLAIM VERIFIED · THEN SHUFFLED BACK</span><span class="reveal-role">${e.claim}</span></span></span>`:e.type==='challenge'?'<div class="challenge-result">Bluff caught · the claimant must lose influence</div>':e.type==='winner'?`<div class="champion-seal">${roleGlyph('Duke')}<div><small>Match champion</small><strong>${escapeHtml(prettyName(e.name))}</strong></div></div>`:'';if(timer===null)$('actionStatus').textContent=`${headline(e)}. ${participants(e)}`;updateTimeline();}
+  function render(motion=false){
+    if(!record)return;stopMotion();const e=record.events[step],prev=step?record.events[step-1].players:null,positions=seatPositions(e.players.length);
+    $('table').querySelectorAll('.seat').forEach(n=>n.remove());
+    const actor=e.type==='challenge'?e.challenger:e.type==='block'||e.type==='block_failed'?e.blocker:e.player;
+    const target=e.type==='challenge'?e.claimant:e.type==='block'?e.actor:e.target;
+    const responding=['challenge','block','block_failed'].includes(e.type);
+    $('table').style.setProperty('--motion-duration',Math.min(650,eventDuration(e)*.6)+'ms');
+    e.players.forEach((p,i)=>{
+      const node=document.createElement('div'),change=prev?p.coins-prev[i].coins:0;
+      const winner=e.type==='winner'&&e.player===i;
+      node.className=`seat ${p.alive?'':'eliminated'} ${actor===i?(responding?'responding':'acting'):''} ${target===i&&actor!==i?'targeted':''} ${winner?'is-winner':''}`;node.dataset.seat=i;node.style.left=positions[i][0]+'%';node.style.top=positions[i][1]+'%';
+      const state=winner?'Champion':!p.alive?'Eliminated':actor===i?(e.type==='challenge'?'Challenging':responding?'Blocking':'Acting'):target===i?(e.type==='challenge'?'Defending claim':'Targeted'):'In the court';
+      const cards=p.revealed.map((role,j)=>courtCard(role,motion&&e.type==='lost_influence'&&e.player===i&&j===p.revealed.length-1)).join('')+Array.from({length:p.influence},()=>courtCard(null)).join('');
+      node.innerHTML=`<div class="seathead"><span class="playername" title="${escapeHtml(p.name)}">${escapeHtml(prettyName(p.name))}</span><span class="chip">${String(i+1).padStart(2,'0')}</span></div><div class="seatrole">${state}</div><div class="seatmeta"><div class="coinpile" aria-label="${p.coins} coins"><span class="coin-token" aria-hidden="true"></span><span class="coin-total">${p.coins}</span>${change?`<span class="coin-delta ${change>0?'plus':'minus'}">${change>0?'+':''}${change}</span>`:''}</div><span class="influence-count">${p.influence} / 2 influence</span></div><div class="card-hand">${cards}</div><div class="card-key">${p.revealed.length?'Face-up cards are lost':'Hidden influence'}</div>`;
+      $('table').append(node);
+    });
+    document.querySelector('.commentary-dock').dataset.kind=e.type;
+    document.querySelector('.commentary-dock').style.setProperty('--event-accent',roleAccent(eventRole(e)));
+    $('round').textContent=e.type==='winner'?'Match complete':`Turn ${e.turn} · ${capitalize(e.type)}`;
+    $('actionGlyph').innerHTML=glyph(e);$('spotPeople').textContent=participants(e);
+    $('deltaLine').textContent=prev?e.players.flatMap((p,i)=>{const dc=p.coins-prev[i].coins,di=p.influence-prev[i].influence;return [dc?`${prettyName(p.name)} ${dc>0?'+':''}${dc} coin${Math.abs(dc)===1?'':'s'}`:null,di?`${prettyName(p.name)} ${di>0?'+':''}${di} influence`:null].filter(Boolean)}).join(' · '):'';
+    $('turnnum').textContent=e.turn;$('alive').textContent=e.players.filter(p=>p.alive).length;$('winner').textContent=e.type==='winner'?prettyName(e.name):'—';
+    $('counter').textContent=`${step+1} / ${record.events.length}`;$('seek').max=record.events.length-1;$('seek').value=step;$('seek').setAttribute('aria-valuetext',`Event ${step+1} of ${record.events.length}`);
+    $('prev').disabled=step===0;$('next').disabled=step===record.events.length-1;$('highlight').disabled=step===record.events.length-1;
+    const suspense=motion&&e.type==='challenge'&&!reduced.matches;
+    if(suspense){$('event').textContent='A claim under scrutiny';$('note').textContent=`${who(e,e.claimant)} must prove the ${e.claim} claim.`;$('revealBanner').replaceChildren();updateTimeline(true);outcomeTimer=setTimeout(()=>{outcome(e);outcomeTimer=null},Math.min(700,eventDuration(e)*.3));}else outcome(e);
+    if(motion){animateMovement(e,prev);if(e.type==='winner')animate(document.querySelector('.champion-seal'),[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],Math.min(900,eventDuration(e)*.7));}
+    if(timer===null)$('actionStatus').textContent=`${$('event').textContent}. ${participants(e)}`;
+  }
+  function setStep(i,motion=true){step=Math.max(0,Math.min(record.events.length-1,i));render(motion)}
+  function pause(){clearTimeout(timer);timer=null;$('play').textContent='Play';$('play').setAttribute('aria-pressed','false')}
+  function schedule(){if(step>=record.events.length-1){pause();return}timer=setTimeout(()=>{setStep(step+1);schedule()},eventDuration(record.events[step]))}
+  function play(){if(timer!==null){pause();return}if(step===record.events.length-1)setStep(0,false);$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');schedule()}
+  function validate(obj){
+    const fail=()=>{throw Error('Choose a Coup Arena public replay with valid player snapshots.')};
+    if(!obj||obj.format!=='coup-arena-replay-v1'||!Array.isArray(obj.events)||!obj.events.length||obj.events.length>20000)fail();
+    const count=obj.events[0]?.players?.length;if(!Number.isInteger(count)||count<2||count>6)fail();
+    const integer=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+    const validRole=role=>Object.hasOwn(roles,role);
+    for(const e of obj.events){
+      if(!e||!eventTypes.has(e.type)||!integer(e.turn)||!Array.isArray(e.players)||e.players.length!==count)fail();
+      e.players.forEach((p,i)=>{if(!p||p.id!==i||typeof p.name!=='string'||!p.name||p.name.length>500||!integer(p.coins)||!integer(p.influence,0,2)||typeof p.alive!=='boolean'||p.alive!==(p.influence>0)||!Array.isArray(p.revealed)||p.revealed.length+p.influence!==2||!p.revealed.every(validRole))fail();});
+      for(const field of ['player','target','blocker','actor','challenger','claimant'])if(e[field]!=null&&!integer(e[field],0,count-1))fail();
+      if(e.action!=null&&!Object.hasOwn(actions,e.action))fail();
+      if(['action','resolved','paid','action_cancelled','block'].includes(e.type)&&!Object.hasOwn(actions,e.action))fail();
+      if(['action','resolved','paid','lost_influence','eliminated','exchanged','winner'].includes(e.type)&&!integer(e.player,0,count-1))fail();
+      if(['coup','assassinate','steal'].includes(e.action)&&['action','resolved'].includes(e.type)&&!integer(e.target,0,count-1))fail();
+      if(e.type==='challenge'&&(!integer(e.challenger,0,count-1)||!integer(e.claimant,0,count-1)||!validRole(e.claim)||typeof e.truthful!=='boolean'))fail();
+      if(['block','block_failed'].includes(e.type)&&!integer(e.blocker,0,count-1))fail();
+      if(e.type==='block'&&(!integer(e.actor,0,count-1)||!validRole(e.role)))fail();
+      if(e.type==='lost_influence'&&!validRole(e.role))fail();
+      if(e.type==='paid'&&!integer(e.coins,0,7))fail();
+      if(e.type==='winner'&&(typeof e.name!=='string'||e.name!==e.players[e.player].name))fail();
+    }return obj;
+  }
+  function load(obj,name){validate(obj);pause();stopMotion();record=obj;step=0;$('loaded').textContent=name;$('loadError').textContent='';$('heading').textContent='A contest of influence';$('feed').replaceChildren();obj.events.forEach((e,i)=>{const button=document.createElement('button');button.className='entry';button.type='button';button.onclick=()=>{pause();setStep(i)};$('feed').append(button)});render(false)}
+  $('prev').onclick=()=>{pause();setStep(step-1,false)};$('next').onclick=()=>{pause();setStep(step+1)};$('play').onclick=play;
+  $('highlight').onclick=()=>{pause();const i=record.events.findIndex((e,i)=>i>step&&highlights.has(e.type));setStep(i<0?record.events.length-1:i)};
+  $('seek').oninput=e=>{pause();setStep(Number(e.target.value),false)};
+  $('speed').onchange=()=>{const playing=timer!==null;pause();render(false);if(playing){$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');schedule()}};
+  $('eventFilter').onchange=()=>updateTimeline(outcomeTimer!==null);
+  $('file').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;const version=++loadVersion;try{if(f.size>20_000_000)throw Error('Replay exceeds 20 MB. Choose a smaller match file.');const data=JSON.parse(await f.text());if(version===loadVersion)load(data,f.name)}catch(error){if(version===loadVersion)$('loadError').textContent='Unable to load replay. '+error.message}finally{e.target.value=''}};
+  document.addEventListener('keydown',e=>{if(e.target.closest('button,input,select,textarea,a,[contenteditable="true"]')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.code==='ArrowLeft'){e.preventDefault();pause();setStep(step-1,false)}if(e.code==='ArrowRight'){e.preventDefault();pause();setStep(step+1)}if(e.code==='Space'){e.preventDefault();play()}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();render(false)}});
+  reduced.addEventListener('change',()=>render(false));
+  let resizeFrame;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>render(false))});
+  load(JSON.parse($('demo').textContent),'Built-in demonstration');
+  const replayPath=new URLSearchParams(location.search).get('replay');
+  if(replayPath&&/^replays\/[A-Za-z0-9_-]+\.json$/.test(replayPath)&&location.protocol!=='file:'){
+    const version=loadVersion;$('loaded').textContent='Loading featured match…';fetch(replayPath).then(r=>{if(!r.ok)throw Error('Replay not found');return r.json()}).then(obj=>{if(version===loadVersion)load(obj,'Featured match')}).catch(error=>{if(version===loadVersion){$('loaded').textContent='Built-in demonstration';$('loadError').textContent='Could not load featured match. '+error.message}});
+  }
+  // Only sizing messages are exchanged with the same-origin parent. No replay data leaves this frame.
+  if(parent!==window){let height=0;new ResizeObserver(()=>{const next=Math.ceil(document.querySelector('.shell').getBoundingClientRect().height);if(next!==height){height=next;parent.postMessage({type:'coup-replay-height',height},location.origin==='null'?'*':location.origin)}}).observe(document.querySelector('.shell'))}
+})();
+</script></body></html>
